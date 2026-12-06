@@ -67,8 +67,6 @@ def fig_dml_by_regime(res, out):
         ax.set_xlabel("Association with phone ownership (pp)")
         ax.set_xlim(0, max(d.ci_hi.max() * 100 + 8, 10))
         ax.grid(axis="y", visible=False)
-    fig.text(0, -0.04, "DML partially linear model, economy fixed effects, 95% CI clustered by economy. "
-             "* difference from the bank-led regime, p < .05.", fontsize=7, color=INK2)
     fig.tight_layout()
     _save(fig, out, "fig1_dml_by_regime")
 
@@ -87,12 +85,9 @@ def fig_decomposition_by_regime(res, out):
         ax.text(r.explained + r.unexplained + 0.3, p, f"gap {r.gap:.1f} pp", va="center", fontsize=8, color=INK)
     ax.set_yticks(pos, [f"{REGIME_LABEL[g]} (n={n[g]})" for g in REGIME_ORDER])
     ax.set_xlabel("Gender gap in account ownership, men minus women (pp)")
-    ax.set_title("Gender gap decomposition by inclusion regime", loc="left", pad=26)
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=8)
     ax.grid(axis="y", visible=False)
     ax.set_xlim(0, (m.explained + m.unexplained).max() + 3)
-    fig.text(0, -0.05, "Within-economy nonlinear Oaxaca-Blinder decomposition (logit fitted on men); means across economies.",
-             fontsize=7, color=INK2)
     fig.tight_layout()
     _save(fig, out, "fig2_gender_decomposition_by_regime")
 
@@ -101,8 +96,8 @@ def fig_double_dissociation(res, out):
     """Figure 3: legal equality relates to the unexplained gap; income to the explained gap."""
     dec = pd.read_csv(res / "gender_decomposition_account.csv").dropna(subset=["wbl_legal_index", "log_gdp_pcap"])
     meta = pd.read_csv(res / "gender_meta_regression_account.csv") if (res / "gender_meta_regression_account.csv").exists() else None
-    panels = [("wbl_legal_index", "unexplained", "WBL Legal Framework Index (0-100)", "A. Unexplained gap vs legal equality"),
-              ("log_gdp_pcap", "explained", "log GDP per capita, PPP", "B. Explained gap vs income")]
+    panels = [("wbl_legal_index", "unexplained", "WBL Legal Framework Index (0-100)", "A. Unexplained gap"),
+              ("log_gdp_pcap", "explained", "log GDP per capita, PPP", "B. Explained gap")]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2))
     for ax, (x, y, xl, title) in zip(axes, panels):
         cols = dec["regime"].map(REGIME_COL).fillna("#b3b3b3")
@@ -116,8 +111,8 @@ def fig_double_dissociation(res, out):
             r = meta[(meta.component == y) & (meta.term == x)].iloc[0]
             unit = "per index point" if x == "wbl_legal_index" else "per log point"
             ptxt = "p < .001" if r.p < .001 else f"p = {r.p:.3f}"
-            ax.text(0.98, 0.97, f"slope {r.coef * 100:+.2f} pp {unit}" + "\n" + f"({ptxt}, controlling for the other)",
-                    transform=ax.transAxes, va="top", ha="right", fontsize=7.5, color=INK, zorder=5,
+            ax.text(0.02, 0.03, f"slope {r.coef * 100:+.2f} pp {unit}" + "\n" + f"({ptxt}, controlling for the other)",
+                    transform=ax.transAxes, va="bottom", ha="left", fontsize=7.5, color=INK, zorder=5,
                     bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=GRID, alpha=0.9))
         ax.set_xlabel(xl)
         ax.set_ylabel(f"{y.capitalize()} gap (pp)")
@@ -160,12 +155,10 @@ def fig_barriers(res, out):
 
     fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.6), gridspec_kw={"width_ratios": [1.2, 0.8]})
     heat(axes[0], prof[bars].to_numpy(), 1, lambda v: f"{v:.2f}",
-         [c.replace("bar_", "").replace("_", " ") for c in bars], labels, "A. Probability of citing each reason, by class")
+         [c.replace("bar_", "").replace("_", " ") for c in bars], labels, "A. Reasons by class")
     M = (byr[[str(k) for k in order]] * 100).to_numpy().T
     heat(axes[1], M, M.max(), lambda v: f"{v:.0f}", [REGIME_LABEL[g].replace(chr(10), " ") for g in REGIME_ORDER],
-         [""] * len(order), "B. % of each regime's unbanked")
-    fig.text(0, -0.02, "Weighted latent class model of six binary 'reason for no account' items among the unbanked; K chosen by BIC.",
-             fontsize=7, color=INK2)
+         [""] * len(order), "B. Class share by regime (%)")
     fig.tight_layout()
     _save(fig, out, "fig4_barrier_profiles")
 
@@ -211,7 +204,6 @@ def fig_reform(res, out):
     ax.axvline(0, color=INK2, lw=0.8)
     ax.set_yticks(pos, [r[0] for r in rows])
     ax.set_xlabel("Change in gender gap per WBL index point (pp), 95% CI")
-    ax.set_title("Legal equality and the gender gap: across vs within economies", loc="left", pad=26)
     handles = [plt.Line2D([], [], marker="o", ls="", color="#257de0", mec="white", ms=7, label="Across economies, 2024"),
                plt.Line2D([], [], marker="o", ls="", color="#f47230", mec="white", ms=7, label="Within economies, 2011-2024")]
     ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=8)
