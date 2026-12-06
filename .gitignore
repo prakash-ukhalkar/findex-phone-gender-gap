@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv_build/
+.ipynb_checkpoints/
+
+# Data: Findex microdata may not be redistributed (World Bank terms); processed files are regenerable
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Generated test output and logs
+tests/smoke_output/
+tests/synthetic_findex_micro.csv
+*.log
+
+# Private working files (not tracked)
+_private/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

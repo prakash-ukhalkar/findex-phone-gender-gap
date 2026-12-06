@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Mobile phones, legal equality and the gender gap in financial inclusion: analysis code"
+type: software
+authors:
+  - family-names: Ukhalkar
+    given-names: Prakash
+    orcid: "https://orcid.org/0000-0002-0452-6574"
+repository-code: "https://github.com/prakash-ukhalkar/findex-phone-gender-gap"
+license: MIT
+keywords:
+  - financial inclusion
+  - gender gap
+  - double machine learning
+  - Oaxaca-Blinder decomposition
+  - Global Findex
+date-released: "2026-12-06"

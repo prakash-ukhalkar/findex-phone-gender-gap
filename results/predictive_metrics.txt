@@ -1,0 +1,1 @@
+LightGBM account model, economy-grouped 5-fold CV AUC = 0.7931 +/- 0.0381 (features: ['owns_phone', 'internet', 'female', 'age', 'educ', 'inc_q', 'emp_in', 'urban', 'wbl_legal_index', 'log_gdp_pcap'])
